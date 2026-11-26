@@ -1,0 +1,13 @@
+{"at":0,"kind":"sub","record":{"name":"audit","topic":"catalog","mode":"full","from":0,"until":30}}
+{"at":0,"kind":"sub","record":{"name":"cache","topic":"catalog","mode":"state","from":0,"until":30}}
+{"at":1,"kind":"put","record":{"topic":"catalog","pos":1,"key":"a","rev":1,"value":"old"}}
+{"at":2,"kind":"put","record":{"topic":"catalog","pos":2,"key":"a","rev":2,"tomb":true}}
+{"at":3,"kind":"poll","record":{"name":"audit","batch":"read"}}
+{"at":4,"kind":"bootstrap","record":{"name":"cache","id":"boot","expires":25}}
+{"at":5,"kind":"compact","record":{"topic":"catalog","through":2}}
+{"at":6,"kind":"replace_view","record":{"name":"cache","id":"boot","cut":2}}
+{"at":7,"kind":"restart","record":{}}
+{"at":8,"kind":"poll","record":{"name":"audit","batch":"read"}}
+{"at":9,"kind":"ack","record":{"name":"audit","batch":"read"}}
+{"at":10,"kind":"compact","record":{"topic":"catalog","through":2}}
+{"at":11,"kind":"inspect","record":{"topic":"catalog"}}

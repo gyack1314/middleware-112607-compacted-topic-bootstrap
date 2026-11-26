@@ -1,0 +1,12 @@
+{"at":0,"kind":"sub","record":{"name":"index","topic":"catalog","mode":"state","from":0,"until":40}}
+{"at":1,"kind":"put","record":{"topic":"catalog","pos":1,"key":"a","rev":1,"value":"one"}}
+{"at":2,"kind":"put","record":{"topic":"catalog","pos":2,"key":"a","rev":2,"tomb":true}}
+{"at":3,"kind":"bootstrap","record":{"name":"index","id":"expire","expires":4}}
+{"at":5,"kind":"clock","record":{}}
+{"at":6,"kind":"replace_view","record":{"name":"index","id":"expire","cut":2}}
+{"at":7,"kind":"bootstrap","record":{"name":"index","id":"live","expires":20}}
+{"at":8,"kind":"put","record":{"topic":"catalog","pos":3,"key":"a","rev":3,"value":"three"}}
+{"at":9,"kind":"compact","record":{"topic":"catalog","through":3}}
+{"at":10,"kind":"replace_view","record":{"name":"index","id":"live","cut":2}}
+{"at":11,"kind":"poll","record":{"name":"index","batch":"after"}}
+{"at":12,"kind":"inspect","record":{"name":"index"}}
